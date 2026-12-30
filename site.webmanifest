@@ -1,0 +1,8 @@
+{
+  "name": "اشتباك | لعبة قتال تكتيكي",
+  "short_name": "اشتباك | لعب",
+  "start_url": "./index.html",
+  "display": "browser",
+  "lang": "ar",
+  "dir": "rtl"
+}

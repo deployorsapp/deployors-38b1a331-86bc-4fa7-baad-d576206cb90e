@@ -1,0 +1,10 @@
+
+:root{--bg:#101418;--surface:#1A222B;--text:#EDF1F5;--muted:#8C9BA8;--accent:#FF6B2C;--accent-ink:#141414;--accent-2:#FFB347;--line:color-mix(in srgb,var(--text) 14%,transparent)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:800;font-style:italic;letter-spacing:-.01em}
+.shard{position:absolute;width:80px;height:80px;background:linear-gradient(135deg,var(--accent),var(--accent-2));clip-path:polygon(30% 0,70% 0,100% 30%,80% 80%,40% 100%,0 60%);opacity:.16;pointer-events:none;z-index:0}
+.shard-1{top:-20px;right:5%}
+.shard-2{bottom:10%;left:2%;transform:rotate(20deg);width:60px;height:60px}
+.shard-3{bottom:25%;right:8%;transform:rotate(-15deg);width:100px;height:100px}
+.gm-panel{position:relative}.gm-panel .shard{top:-10px;left:-10px;opacity:.12;width:60px;height:60px}
+.gm-stage{position:relative}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-font="ibm-plex-sans-arabic" data-font-heading="reem-kufi">
+<head>
+<link rel="stylesheet" href="styles/deployors-media.css"><script src="scripts/deployors-media.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اشتباك | لعبة قتال تكتيكي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='8' width='32' height='32' fill='%23FF6B2C' transform='rotate(15 24 24)'/%3E%3Cpath d='M14 14 L34 34 M20 14 L34 28 M14 24 L28 34' stroke='%23141414' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/game-shell.css">
+<link rel="stylesheet" href="styles/identity.css">
+</head>
+<body>
+<main class="gm-shell" data-state="menu">
+  <div class="shard shard-1" aria-hidden="true"></div>
+  <div class="shard shard-2" aria-hidden="true"></div>
+  <div class="shard shard-3" aria-hidden="true"></div>
+  <header class="gm-top">
+    <a class="gm-brand" href="#top" aria-label="اشتباك">
+      <span class="gm-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="8" width="32" height="32" fill="var(--accent)" transform="rotate(15 24 24)"/>
+          <path d="M14 14 L34 34 M20 14 L34 28 M14 24 L28 34" stroke="var(--accent-ink)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <b>اشتباك</b>
+    </a>
+    <div class="gm-hud" aria-live="off">
+      <span class="gm-chip"><small>النقاط</small><b data-hud="score">0</b></span>
+      <span class="gm-chip"><small>الأفضل</small><b data-hud="best">0</b></span>
+      <span class="gm-chip"><small>المرحلة</small><b data-hud="level">1</b></span>
+      <span class="gm-chip gm-lives"><small>الفرقة</small><b data-hud="lives">3</b></span>
+    </div>
+    <div class="gm-tools">
+      <button class="gm-icon" type="button" data-game="mute" aria-pressed="false" aria-label="كتم الصوت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="gm-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="gm-x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <button class="gm-icon" type="button" data-game="pause" aria-label="إيقاف مؤقت"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    </div>
+  </header>
+  <div class="gm-frame" id="top">
+    <div class="gm-stage">
+      <canvas id="game" tabindex="0" aria-label="ساحة لعبة اشتباك"></canvas>
+      <section class="gm-screen" data-screen="menu">
+        <div class="gm-panel">
+          <span class="gm-kicker">قتال تكتيكي ليلي</span>
+          <h1>اشتباك</h1>
+          <p>قُد فرقتك بين الأزقة المدمرة، انقل جنودك خلف الغطاء قبل أن يضيق عليك الطوق.</p>
+          <button class="gm-btn" type="button" data-game="start">ابدأ المعركة</button>
+          <ul class="gm-keys">
+            <li><kbd>اسحب</kbd> نقل الجندي</li>
+            <li><kbd>مسافة</kbd> بدء الموجة</li>
+            <li><kbd>P</kbd> إيقاف</li>
+          </ul>
+          <span class="shard" aria-hidden="true"></span>
+        </div>
+      </section>
+      <section class="gm-screen" data-screen="pause" hidden>
+        <div class="gm-panel"><h2>إيقاف مؤقت</h2><button class="gm-btn" type="button" data-game="resume">متابعة</button><button class="gm-btn ghost" type="button" data-game="restart">البدء من جديد</button></div>
+      </section>
+      <section class="gm-screen" data-screen="over" hidden>
+        <div class="gm-panel">
+          <h2 class="gm-win">فزت!</h2><h2 class="gm-lose">انتهت المعركة</h2>
+          <div class="gm-result"><span><small>نقاطك</small><b data-hud="score">0</b></span><span><small>أفضل نتيجة</small><b data-hud="best">0</b></span></div>
+          <button class="gm-btn" type="button" data-game="restart">العب مرة ثانية</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="gm-pad" dir="ltr" aria-label="أزرار التحكم">
+    <div class="gm-act">
+      <button type="button" data-pad="a" aria-label="بدء الموجة">بدء</button>
+    </div>
+  </div>
+  <section class="gm-info">
+    <article><h3>طريقة اللعب</h3><p>قبل كل موجة اسحب جنودك إلى نقاط الغطاء الفارغة. كل جندي يطلق النار تلقائيًا على أقرب عدو في مداه. الغطاء يخفف ضرر العدو.</p></article>
+    <article><h3>التحكم</h3><p>على الحاسوب: اسحب بالماوس، واضغط مسافة لبدء الموجة. على الجوال: اسحب بإصبعك واضغط زر بدء.</p></article>
+    <article><h3>نصيحة</h3><p>وزّع فرقتك على أجنحة الميدان لتغطية خطوط النار، ولا تترك جنديًا مكشوفًا أمام العدائين.</p></article>
+  </section>
+</main>
+<script src="scripts/engine.js"></script>
+<script src="scripts/game.js"></script>
+</body>
+</html>
